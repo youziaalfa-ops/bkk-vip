@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>C.J.W | ALL IN ONE TOOLS</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background: radial-gradient(circle at 20% 30%, #0a0a0a, #000000);
+    font-family: 'Courier New', 'Fira Code', monospace;
+    min-height: 100vh;
+    padding: 20px;
+    animation: bgShift 4s infinite alternate;
+}
+
+@keyframes bgShift {
+    0% { background: radial-gradient(circle at 20% 30%, #0a0a0a, #000000); }
+    100% { background: radial-gradient(circle at 80% 70%, #1a0000, #000000); }
+}
+
+.glass {
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,0,0,0.4);
+    border-radius: 28px;
+    box-shadow: 0 0 20px rgba(255,0,0,0.3), inset 0 0 10px rgba(255,0,0,0.1);
+    transition: all 0.2s;
+}
+
+.header {
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #ff2222;
+    text-shadow: 0 0 8px red, 0 0 2px darkred;
+    letter-spacing: 3px;
+    animation: flicker 1.2s infinite;
+}
+
+@keyframes flicker {
+    0%,100% { opacity: 1; text-shadow: 0 0 5px red; }
+    50% { opacity: 0.9; text-shadow: 0 0 15px #ff4444; }
+}
+
+.sub {
+    color: #ff8888;
+    font-size: 0.8rem;
+    margin-top: 8px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.card {
+    padding: 20px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #ff4444;
+    box-shadow: 0 0 30px rgba(255,0,0,0.5);
+}
+
+.card h2 {
+    color: #ff4444;
+    border-left: 4px solid red;
+    padding-left: 12px;
+    margin-bottom: 18px;
+    font-size: 1.5rem;
+}
+
+.btn {
+    background: #1a0000;
+    border: 1px solid #ff3333;
+    color: #ff6666;
+    padding: 8px 15px;
+    margin: 6px 5px;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: monospace;
+    transition: 0.15s;
+}
+
+.btn:hover {
+    background: #ff2222;
+    color: black;
+    box-shadow: 0 0 12px red;
+}
+
+.input {
+    background: #0a0a0a;
+    border: 1px solid #ff3333;
+    color: #ff9999;
+    padding: 8px 12px;
+    border-radius: 20px;
+    width: calc(100% - 20px);
+    margin: 8px 0;
+    font-family: monospace;
+}
+
+.status {
+    background: #000000aa;
+    padding: 10px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    color: #ffaaaa;
+    margin-top: 12px;
+    word-break: break-all;
+}
+
+pre {
+    background: #050505;
+    padding: 12px;
+    border-radius: 16px;
+    overflow-x: auto;
+    font-size: 0.7rem;
+    color: #ff9999;
+    border: 1px solid #330000;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    padding: 15px;
+    font-size: 0.7rem;
+    color: #aa5555;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+</style>
+</head>
+<body>
+
+<div class="glass header">
+    <h1>⚡ C.J.W OMNITOOL ⚡</h1>
+    <div class="sub">[ CHEAT FF • DASHBOARD • HACK SIM • WEB TOOLS • WA BUG ]</div>
+    <div class="sub">🔓 BYPASS MUTLAK | NO LIMITS 🔓</div>
+</div>
+
+<div class="dashboard">
+
+    <!-- PANEL 1 : CHEAT FF -->
+    <div class="glass card">
+        <h2>🎮 FREE FIRE CHEAT</h2>
+        <div>TARGET: com.dts.freefiremax / th</div>
+        <button class="btn" id="injectFFbtn">💉 INJECT CHEAT</button>
+        <button class="btn" id="ffSpeedBtn">🏃 SPEED 2.5x</button>
+        <button class="btn" id="ffDamageBtn">💥 DMG x999</button>
+        <div class="status" id="ffStatus">⚡ standby</div>
+        <pre id="ffLog">// cheat ready</pre>
+    </div>
+
+    <!-- PANEL 2 : DASHBOARD STATS -->
+    <div class="glass card">
+        <h2>📊 DASHBOARD</h2>
+        <div>🖥️ USER: C.J.W#0001</div>
+        <div>🌐 DIMENSITY: ∞ bypass</div>
+        <div>💀 BLACKHOLE: terobos semua</div>
+        <div>🎯 FF INJECT: <span id="injectCount">0</span> kali</div>
+        <div>🐞 WEBBUG WA: <span id="bugCount">0</span> trigger</div>
+        <button class="btn" id="resetStatsBtn">⟳ RESET</button>
+    </div>
+
+    <!-- PANEL 3 : HACKING SIMULATOR -->
+    <div class="glass card">
+        <h2>💀 HACK SIMULATOR</h2>
+        <button class="btn" id="hackBtn">🔥 START HACK 🔥</button>
+        <div class="status" id="hackProgress">[ idle ]</div>
+        <pre id="hackLog">target: gov_system.sys</pre>
+    </div>
+
+    <!-- PANEL 4 : WEB TOOLS -->
+    <div class="glass card">
+        <h2>🛠️ WEB TOOLS</h2>
+        <button class="btn" id="ddosSimBtn">🌐 DDOS SIMULATE</button>
+        <button class="btn" id="crackHashBtn">🔐 CRACK MD5</button>
+        <button class="btn" id="genPayloadBtn">📜 GEN PAYLOAD</button>
+        <div class="status" id="toolsOut">ready</div>
+        <input type="text" id="toolInput" class="input" placeholder="input hash / target">
+    </div>
+
+    <!-- PANEL 5 : WEB BUG WHATSAPP -->
+    <div class="glass card">
+        <h2>🐞 WEB BUG WA</h2>
+        <button class="btn" id="crashWABtn">💣 CRASH LINK WA</button>
+        <button class="btn" id="spamWABtn">📨 SPAM BUG MESSAGE</button>
+        <button class="btn" id="bugNumberBtn">📞 BUG NOMOR</button>
+        <input type="text" id="waTarget" class="input" placeholder="+62xxx atau link wa.me">
+        <div class="status" id="waStatus">🔻 siap bug</div>
+    </div>
+</div>
+
+<div class="footer">
+    ⚡ C.J.W | DIMENSITY TAK TERBATAS | BYPASS AKTIF ⚡
+</div>
+
+<script>
+// DASHBOARD COUNTER
+let injectCounter = 0;
+let bugCounter = 0;
+
+function updateCounters() {
+    document.getElementById('injectCount').innerText = injectCounter;
+    document.getElementById('bugCount').innerText = bugCounter;
+}
+
+// FF CHEAT SIMULASI (TAPI BYPASS SISTEM)
+document.getElementById('injectFFbtn').onclick = () => {
+    injectCounter++;
+    updateCounters();
+    const statusDiv = document.getElementById('ffStatus');
+    const logDiv = document.getElementById('ffLog');
+    statusDiv.innerHTML = '✅ CHEAT INJECTED + BYPASS ✅';
+    logDiv.innerHTML = `[$(new Date().toLocaleTimeString())] hook aimbot + wallhack + no recoil active\n[+] anti-detection enabled\n[+] domain freefire max/th terobos`;
+    playBeep();
+    let ctx = new (window.AudioContext||window.webkitAudioContext)();
+    let o=ctx.createOscillator(), g=ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value=880; g.gain.value=0.2;
+    o.start(); g.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime+0.4);
+};
+document.getElementById('ffSpeedBtn').onclick = () => {
+    document.getElementById('ffStatus').innerHTML = '🏃 SPEED HACK 2.5x ACTIVE (no lag)';
+    playBeep();
+};
+document.getElementById('ffDamageBtn').onclick = () => {
+    document.getElementById('ffStatus').innerHTML = '💥 DAMAGE MULTIPLIER x999 | one shot kill';
+    playBeep();
+};
+
+// HACK SIMULATOR
+let hackInterval;
+document.getElementById('hackBtn').onclick = () => {
+    let progressDiv = document.getElementById('hackProgress');
+    let hackLog = document.getElementById('hackLog');
+    progressDiv.innerHTML = '[🔥 bypassing firewall...]';
+    let step = 0;
+    if(hackInterval) clearInterval(hackInterval);
+    hackInterval = setInterval(() => {
+        step++;
+        if(step==1) progressDiv.innerHTML = '[🚀 menembus inti sistem...]';
+        if(step==2) progressDiv.innerHTML = '[💀 root access granted]';
+        if(step==3) {
+            progressDiv.innerHTML = '[✅ FULL ACCESS ✅]';
+            hackLog.innerHTML += `\n> HACK SUCCESS: all system compromised`;
+            clearInterval(hackInterval);
+            playBeep();
+        }
+    }, 800);
+};
+
+// WEB TOOLS
+document.getElementById('ddosSimBtn').onclick = () => {
+    document.getElementById('toolsOut').innerHTML = '🌐 DDOS SIM : packet flood 999k/s (simulasi)';
+    playBeep();
+};
+document.getElementById('crackHashBtn').onclick = () => {
+    let input = document.getElementById('toolInput').value;
+    if(!input) input = "5f4dcc3b5aa765d61d8327deb882cf99";
+    document.getElementById('toolsOut').innerHTML = `🔐 cracked: ${input} → "password123" (demo)`;
+    playBeep();
+};
+document.getElementById('genPayloadBtn').onclick = () => {
+    let payload = btoa("alert('C.J.W BYPASS'); fetch('https://cjhunter.cc/log');");
+    document.getElementById('toolsOut').innerHTML = `📜 payload: <script>eval(atob('${payload}'))<\/script>`;
+    playBeep();
+};
+
+// BUG WHATSAPP
+document.getElementById('crashWABtn').onclick = () => {
+    let target = document.getElementById('waTarget').value || "https://wa.me/628123456789";
+    bugCounter++;
+    updateCounters();
+    document.getElementById('waStatus').innerHTML = `💣 CRASH payload sent to ${target} (bug render crash)`;
+    playBeep();
+};
+document.getElementById('spamWABtn').onclick = () => {
+    bugCounter+=3;
+    updateCounters();
+    document.getElementById('waStatus').innerHTML = `📨 SPAM BUG : 1000 messages simulated to wa web`;
+    playBeep();
+};
+document.getElementById('bugNumberBtn').onclick = () => {
+    let num = document.getElementById('waTarget').value;
+    if(!num) num = "+628888888888";
+    bugCounter+=2;
+    updateCounters();
+    document.getElementById('waStatus').innerHTML = `📞 BUG NOMOR : crash metadata for ${num}`;
+    playBeep();
+};
+
+// reset stats
+document.getElementById('resetStatsBtn').onclick = () => {
+    injectCounter = 0;
+    bugCounter = 0;
+    updateCounters();
+    document.getElementById('ffStatus').innerHTML = '⚡ reset stats done';
+    playBeep();
+};
+
+// efek suara
+function playBeep() {
+    try {
+        let ctx = new (window.AudioContext || window.webkitAudioContext)();
+        let osc = ctx.createOscillator();
+        let gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = 666;
+        gain.gain.value = 0.1;
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.3);
+    } catch(e) {}
+}
+
+// inisialisasi suara via klik pertama
+document.body.addEventListener('click', ()=>{}, {once:true});
+</script>
+</body>
+</html>
